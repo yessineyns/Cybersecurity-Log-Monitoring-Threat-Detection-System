@@ -110,6 +110,8 @@ Supported `event_type` values:
 | `session_opened` / `session_closed` | info | `pam_unix(sshd:session): session opened for user alice(uid=1001) ...` |
 | `user_created` | info | `new user: name=bob, UID=1002, ...` |
 | `password_changed` | info | `pam_unix(passwd:chauthtok): password changed for bob` |
+| `user_added_to_group` | info | `add 'bob' to group 'sudo'` |
+| `pkexec_command` | info | `alice: Executing command [USER=root] [TTY=unknown] [CWD=/home/alice] [COMMAND=...]` |
 
 Two timestamp formats are supported:
 

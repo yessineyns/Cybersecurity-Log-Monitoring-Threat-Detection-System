@@ -204,6 +204,25 @@ def test_user_created_and_password_changed():
     assert (changed["event_type"], changed["username"]) == ("password_changed", "backup")
 
 
+def test_user_added_to_group():
+    event = parse_line("2026-12-01T16:02:00+00:00 host usermod[2020]: add 'backup' to group 'sudo'")
+    assert (event["event_type"], event["username"], event["details"]) == ("user_added_to_group", "backup", "group=sudo")
+
+
+def test_shadow_group_line_is_also_recognised():
+    event = parse_line("2026-12-01T16:02:00+00:00 host usermod[2020]: add 'backup' to shadow group 'sudo'")
+    assert event["event_type"] == "user_added_to_group"
+
+
+def test_pkexec_command():
+    line = ("2026-12-01T16:03:00+00:00 host pkexec[2030]: alice: Executing command [USER=root] "
+            "[TTY=unknown] [CWD=/home/alice] [COMMAND=/usr/lib/update-notifier/package-system-locked]")
+    event = parse_line(line)
+    assert event["event_type"] == "pkexec_command"
+    assert event["username"] == "alice"
+    assert event["details"] == "as=root; command=/usr/lib/update-notifier/package-system-locked"
+
+
 # --- Malformed and irrelevant input ----------------------------------------
 
 @pytest.mark.parametrize("line", [
@@ -238,7 +257,7 @@ def test_parse_lines_counts_malformed_and_ignored_and_skips_blank_lines():
 
 def test_sample_log_file(sample_log_path):
     events, stats = parse_file(sample_log_path)
-    assert stats == {"parsed": 55, "ignored": 10, "malformed": 3}
+    assert stats == {"parsed": 56, "ignored": 10, "malformed": 3}
 
     by_type = {}
     for event in events:

@@ -70,10 +70,10 @@ def test_timestamp_round_trip():
 def test_insert_events_and_skip_duplicates(conn, sample_log_path):
     first = ingest_file(conn, sample_log_path, CONFIG)
     second = ingest_file(conn, sample_log_path, CONFIG)
-    assert first["new_events"] == 55
+    assert first["new_events"] == 56
     assert second["new_events"] == 0
-    assert second["duplicate_events"] == 55
-    assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 55
+    assert second["duplicate_events"] == 56
+    assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 56
 
 
 def test_stored_event_fields(loaded):
@@ -89,7 +89,7 @@ def test_stored_event_fields(loaded):
 def test_query_events_newest_first_with_paging(loaded):
     total, page1 = database.query_events(loaded, limit=10, offset=0)
     _, page2 = database.query_events(loaded, limit=10, offset=10)
-    assert total == 55
+    assert total == 56
     assert len(page1) == 10
     assert page1[0]["timestamp"] >= page1[-1]["timestamp"] >= page2[0]["timestamp"]
     assert not {e["id"] for e in page1} & {e["id"] for e in page2}
@@ -227,7 +227,7 @@ def test_get_missing_alert(loaded):
 
 def test_stats(loaded):
     stats = database.get_stats(loaded)
-    assert stats["total_events"] == 55
+    assert stats["total_events"] == 56
     assert stats["successful_logins"] == 5
     assert stats["failed_logins"] == 30  # 28 lines, one of them "repeated 3 times"
     assert stats["invalid_user_attempts"] == 6
@@ -317,7 +317,7 @@ def test_ingest_in_two_parts_gives_same_alerts_as_one_go(conn, sample_log_path):
 def test_ingest_summary_counts(conn, sample_log_path):
     summary = ingest_file(conn, sample_log_path, CONFIG)
     assert summary == {
-        "parsed": 55, "ignored": 10, "malformed": 3,
-        "new_events": 55, "duplicate_events": 0,
+        "parsed": 56, "ignored": 10, "malformed": 3,
+        "new_events": 56, "duplicate_events": 0,
         "alerts_created": 6, "alerts_updated": 0,
     }

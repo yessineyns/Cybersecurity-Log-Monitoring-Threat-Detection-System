@@ -2,7 +2,7 @@
 
 from datetime import timedelta
 
-from . import database
+from . import collector, database
 from .detection import rule_windows, run_detection
 from .parser import parse_lines
 
@@ -33,6 +33,33 @@ def ingest_lines(conn, lines, config, default_year=None):
 def ingest_file(conn, path, config, default_year=None):
     with open(path, encoding="utf-8", errors="replace") as log_file:
         return ingest_lines(conn, log_file, config, default_year)
+
+
+def poll_once(conn, config, from_end=False):
+    """Read whatever is new in the configured log source and ingest it.
+
+    The read position is saved in the database, so stopping and restarting
+    the watcher continues where it left off. With `from_end`, the first run
+    skips the existing history and only follows new lines.
+    Returns the ingest summary (or None when nothing was new).
+    """
+    source = config["log_source"]
+    if source["type"] == "journal":
+        cursor, _ = database.get_log_state(conn, "journal")
+        lines, new_cursor = collector.read_journal(cursor, source["journal_initial_hours"])
+        summary = ingest_lines(conn, lines, config) if lines else None
+        if new_cursor and new_cursor != cursor:
+            database.set_log_state(conn, "journal", new_cursor)
+        return summary
+
+    path = source["path"]
+    position, inode = database.get_log_state(conn, path)
+    if position is None and from_end:
+        position, inode = collector.end_position(path)
+    lines, new_position, new_inode = collector.read_new_lines(path, int(position or 0), inode)
+    summary = ingest_lines(conn, lines, config) if lines else None
+    database.set_log_state(conn, path, new_position, new_inode)
+    return summary
 
 
 def detect_and_store(conn, detection_config, since):

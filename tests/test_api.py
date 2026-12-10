@@ -37,7 +37,7 @@ def test_health(client):
 
 def test_stats(client):
     body = client.get("/api/stats").json()
-    assert body["total_events"] == 55
+    assert body["total_events"] == 56
     assert body["successful_logins"] == 5
     assert body["failed_logins"] == 30
     assert body["total_alerts"] == 6
@@ -69,14 +69,14 @@ def test_post_is_not_allowed(client):
 
 def test_list_events_default_page(client):
     body = client.get("/api/events").json()
-    assert body["total"] == 55
+    assert body["total"] == 56
     assert len(body["items"]) == 50
     assert body["items"][0]["timestamp"] == "2026-12-01T16:30:00Z"  # newest first
 
 
 def test_events_paging(client):
     body = client.get("/api/events", params={"limit": 10, "offset": 50}).json()
-    assert len(body["items"]) == 5
+    assert len(body["items"]) == 6
 
 
 def test_search_events_by_partial_ip_or_username(client):
@@ -101,7 +101,7 @@ def test_filter_events_by_ipv6(client):
 
 
 def test_filter_events_by_date(client):
-    assert client.get("/api/events", params={"start": "2026-12-01", "end": "2026-12-01"}).json()["total"] == 55
+    assert client.get("/api/events", params={"start": "2026-12-01", "end": "2026-12-01"}).json()["total"] == 56
     assert client.get("/api/events", params={"start": "2026-12-02"}).json()["total"] == 0
     assert client.get("/api/events", params={"end": "2026-11-30"}).json()["total"] == 0
 
@@ -151,7 +151,7 @@ def test_sql_injection_attempt_is_harmless(client):
     response = client.get("/api/events", params={"search": "' OR 1=1 --"})
     assert response.status_code == 200
     assert response.json()["total"] == 0
-    assert client.get("/api/stats").json()["total_events"] == 55
+    assert client.get("/api/stats").json()["total_events"] == 56
 
 
 # --- Alerts -----------------------------------------------------------------

@@ -16,10 +16,10 @@ DEFAULTS = {
         "type": "file",
         "path": "/var/log/auth.log",
         "poll_interval_seconds": 5,
+        "journal_initial_hours": 24,
     },
     "server": {"host": "127.0.0.1", "port": 8000},
     "detection": {
-        "lookback_hours": 24,
         "brute_force": {
             "enabled": True,
             "threshold": 5,
@@ -94,7 +94,7 @@ def validate(config):
         raise ValueError('log_source.type must be "file" or "journal"')
     require_positive_int(config["log_source"], "poll_interval_seconds", "log_source")
     require_positive_int(config["server"], "port", "server")
-    require_positive_int(config["detection"], "lookback_hours", "detection")
+    require_positive_int(config["log_source"], "journal_initial_hours", "log_source")
 
     rules = config["detection"]
     numeric_settings = {

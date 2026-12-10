@@ -60,6 +60,7 @@
 2026-12-01T15:40:00.000000+00:00 web-server-01 gdm-password][1970]: pam_unix(gdm-password:auth): authentication failure; logname= uid=0 euid=0 tty=/dev/tty1 ruser= rhost=  user=alice
 2026-12-01T16:00:00.000000+00:00 web-server-01 useradd[2001]: new user: name=backup, UID=1004, GID=1004, home=/home/backup, shell=/bin/bash, from=/dev/pts/0
 2026-12-01T16:01:00.000000+00:00 web-server-01 passwd[2010]: pam_unix(passwd:chauthtok): password changed for backup
+2026-12-01T16:02:00.000000+00:00 web-server-01 usermod[2020]: add 'backup' to group 'sudo'
 2026-12-01T16:05:00.000000+00:00 web-server-01 sshd[1100]: Disconnected from user alice 198.51.100.10 port 50122
 2026-12-01T16:05:00.010000+00:00 web-server-01 sshd[1100]: pam_unix(sshd:session): session closed for user alice
 2026-12-01T16:30:00.000000+00:00 web-server-01 sshd[2100]: Accepted publickey for alice from 2001:db8::25 port 50500 ssh2: ED25519 SHA256:k3yF1ng3rpr1ntAAAAexample

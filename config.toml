@@ -12,6 +12,8 @@ path = "data/logmonitor.db"
 type = "file"
 path = "/var/log/auth.log"
 poll_interval_seconds = 5
+# Journal mode only: how many hours of history to read on the first run.
+journal_initial_hours = 24
 
 [server]
 # Keep 127.0.0.1 so the dashboard is only reachable from this machine.
@@ -20,10 +22,6 @@ port = 8000
 
 # --- Detection rules --------------------------------------------------------
 # Severities: "Low", "Medium", "High", "Critical"
-
-[detection]
-# How far back (in hours) the live watcher looks when re-running detection.
-lookback_hours = 24
 
 [detection.brute_force]
 # N failed SSH passwords from one IP within the window.

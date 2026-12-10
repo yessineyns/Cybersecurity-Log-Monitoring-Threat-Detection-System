@@ -38,6 +38,8 @@ const EVENT_NAMES = {
   session_closed: "Session closed",
   user_created: "User created",
   password_changed: "Password changed",
+  user_added_to_group: "Added to group",
+  pkexec_command: "pkexec command",
 };
 
 const state = {

@@ -66,6 +66,10 @@ SUDO_FAILURE = re.compile(
 SU_SUCCESS = re.compile(r"^\(to (?P<target>\S+)\) (?P<user>\S+) on (?P<tty>\S+)$")
 SU_FAILURE = re.compile(r"^FAILED SU \(to (?P<target>\S+)\) (?P<user>\S+) on (?P<tty>\S+)$")
 USER_CREATED = re.compile(r"^new user: name=(?P<user>[^,]+),")
+GROUP_ADDED = re.compile(r"^add '(?P<user>[^']+)' to (?:shadow )?group '(?P<group>[^']+)'$")
+PKEXEC_COMMAND = re.compile(
+    r"^(?P<user>\S+): Executing command \[USER=(?P<target>[^\]]+)\].*\[COMMAND=(?P<command>.+)\]$"
+)
 PASSWORD_CHANGED = re.compile(r"^pam_unix\((?P<service>[^:]+):chauthtok\): password changed for (?P<user>\S+)$")
 
 # Session events from these PAM services are routine noise: cron runs jobs
@@ -328,6 +332,25 @@ def recognise(message):
             "result": "info",
             "username": match["user"],
             "details": message.removeprefix("new user: "),
+        }
+
+    match = GROUP_ADDED.match(message)
+    if match:
+        # e.g. a user added to 'sudo' or 'adm' gains admin or log access
+        return {
+            "event_type": "user_added_to_group",
+            "result": "info",
+            "username": match["user"],
+            "details": f"group={match['group']}",
+        }
+
+    match = PKEXEC_COMMAND.match(message)
+    if match:
+        return {
+            "event_type": "pkexec_command",
+            "result": "info",
+            "username": match["user"],
+            "details": f"as={match['target']}; command={match['command']}",
         }
 
     match = PASSWORD_CHANGED.match(message)
