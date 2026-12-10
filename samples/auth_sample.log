@@ -1,0 +1,69 @@
+2026-12-01T08:00:01.100000+00:00 web-server-01 CRON[1001]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-01T08:00:01.200000+00:00 web-server-01 CRON[1001]: pam_unix(cron:session): session closed for user root
+2026-12-01T08:02:10.000000+00:00 web-server-01 sshd[1100]: Accepted publickey for alice from 198.51.100.10 port 50122 ssh2: ED25519 SHA256:k3yF1ng3rpr1ntAAAAexample
+2026-12-01T08:02:10.050000+00:00 web-server-01 sshd[1100]: pam_unix(sshd:session): session opened for user alice(uid=1001) by alice(uid=0)
+2026-12-01T08:02:10.100000+00:00 web-server-01 systemd-logind[640]: New session 5 of user alice.
+2026-12-01T08:05:00.000000+00:00 web-server-01 sudo[1150]:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/apt update
+2026-12-01T08:05:00.010000+00:00 web-server-01 sudo[1150]: pam_unix(sudo:session): session opened for user root(uid=0) by alice(uid=1001)
+2026-12-01T08:05:30.000000+00:00 web-server-01 sudo[1150]: pam_unix(sudo:session): session closed for user root
+2026-12-01T08:10:15.000000+00:00 web-server-01 sshd[1200]: Failed password for bob from 198.51.100.22 port 51000 ssh2
+2026-12-01T08:10:20.000000+00:00 web-server-01 sshd[1200]: Accepted password for bob from 198.51.100.22 port 51000 ssh2
+2026-12-01T08:10:20.050000+00:00 web-server-01 sshd[1200]: pam_unix(sshd:session): session opened for user bob(uid=1002) by bob(uid=0)
+2026-12-01T09:00:01.000000+00:00 web-server-01 sshd[1300]: Failed password for root from 203.0.113.45 port 40001 ssh2
+2026-12-01T09:00:01.010000+00:00 web-server-01 sshd[1300]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.45  user=root
+2026-12-01T09:00:04.000000+00:00 web-server-01 sshd[1300]: Failed password for root from 203.0.113.45 port 40001 ssh2
+2026-12-01T09:00:07.000000+00:00 web-server-01 sshd[1300]: Failed password for root from 203.0.113.45 port 40001 ssh2
+2026-12-01T09:00:09.000000+00:00 web-server-01 sshd[1300]: error: maximum authentication attempts exceeded for root from 203.0.113.45 port 40001 ssh2 [preauth]
+2026-12-01T09:00:15.000000+00:00 web-server-01 sshd[1310]: Failed password for root from 203.0.113.45 port 40002 ssh2
+2026-12-01T09:00:18.000000+00:00 web-server-01 sshd[1310]: message repeated 3 times: [ Failed password for root from 203.0.113.45 port 40002 ssh2]
+2026-12-01T09:00:30.000000+00:00 web-server-01 sshd[1320]: Failed password for admin from 203.0.113.45 port 40003 ssh2
+2026-12-01T09:01:00.000000+00:00 web-server-01 sshd[1330]: Failed password for root from 203.0.113.45 port 40004 ssh2
+2026-12-01T09:01:30.000000+00:00 web-server-01 sshd[1330]: Failed password for root from 203.0.113.45 port 40004 ssh2
+2026-12-01T09:01:31.000000+00:00 web-server-01 sshd[1330]: Connection closed by authenticating user root 203.0.113.45 port 40004 [preauth]
+2026-12-01T10:00:00.000000+00:00 web-server-01 sshd[1400]: Invalid user admin from 192.0.2.77 port 41234
+2026-12-01T10:00:02.000000+00:00 web-server-01 sshd[1400]: Failed password for invalid user admin from 192.0.2.77 port 41234 ssh2
+2026-12-01T10:00:30.000000+00:00 web-server-01 sshd[1401]: Invalid user test from 192.0.2.77 port 41240
+2026-12-01T10:00:32.000000+00:00 web-server-01 sshd[1401]: Failed password for invalid user test from 192.0.2.77 port 41240 ssh2
+2026-12-01T10:01:00.000000+00:00 web-server-01 sshd[1402]: Invalid user oracle from 192.0.2.77 port 41250
+2026-12-01T10:01:02.000000+00:00 web-server-01 sshd[1402]: Failed password for invalid user oracle from 192.0.2.77 port 41250 ssh2
+2026-12-01T10:01:30.000000+00:00 web-server-01 sshd[1403]: Invalid user guest from 192.0.2.77 port 41260
+2026-12-01T10:02:00.000000+00:00 web-server-01 sshd[1404]: Invalid user ubuntu from 192.0.2.77 port 41270
+2026-12-01T10:02:01.000000+00:00 web-server-01 sshd[1404]: Connection closed by invalid user ubuntu 192.0.2.77 port 41270 [preauth]
+2026-12-01T11:00:00.000000+00:00 web-server-01 sshd[1500]: Invalid user jenkins from 198.51.100.77 port 42000
+2026-12-01T11:00:01.000000+00:00 web-server-01 sshd[1500]: Connection closed by invalid user jenkins 198.51.100.77 port 42000 [preauth]
+2026-12-01T12:00:00.000000+00:00 web-server-01 sshd[1600]: Failed password for deploy from 203.0.113.99 port 43001 ssh2
+2026-12-01T12:00:20.000000+00:00 web-server-01 sshd[1600]: Failed password for deploy from 203.0.113.99 port 43001 ssh2
+2026-12-01T12:00:40.000000+00:00 web-server-01 sshd[1600]: Failed password for deploy from 203.0.113.99 port 43001 ssh2
+2026-12-01T12:01:00.000000+00:00 web-server-01 sshd[1610]: Failed password for deploy from 203.0.113.99 port 43002 ssh2
+2026-12-01T12:01:20.000000+00:00 web-server-01 sshd[1610]: Failed password for deploy from 203.0.113.99 port 43002 ssh2
+2026-12-01T12:01:40.000000+00:00 web-server-01 sshd[1610]: Failed password for deploy from 203.0.113.99 port 43002 ssh2
+2026-12-01T12:02:30.000000+00:00 web-server-01 sshd[1620]: Accepted password for deploy from 203.0.113.99 port 43003 ssh2
+2026-12-01T12:02:30.050000+00:00 web-server-01 sshd[1620]: pam_unix(sshd:session): session opened for user deploy(uid=1003) by deploy(uid=0)
+2026-12-01T12:03:10.000000+00:00 web-server-01 sudo[1650]: pam_unix(sudo:auth): authentication failure; logname=deploy uid=1003 euid=0 tty=/dev/pts/1 ruser=deploy rhost=  user=deploy
+2026-12-01T12:03:20.000000+00:00 web-server-01 sudo[1650]:   deploy : 3 incorrect password attempts ; TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash
+2026-12-01T13:00:00.000000+00:00 web-server-01 sshd[1700]: Failed password for alice from 198.51.100.50 port 44001 ssh2
+2026-12-01T13:00:30.000000+00:00 web-server-01 sshd[1700]: Failed password for alice from 198.51.100.50 port 44001 ssh2
+2026-12-01T13:01:00.000000+00:00 web-server-01 sshd[1700]: Failed password for alice from 198.51.100.50 port 44001 ssh2
+2026-12-01T13:01:30.000000+00:00 web-server-01 sshd[1710]: Failed password for alice from 198.51.100.50 port 44002 ssh2
+2026-12-01T14:00:00.000000+00:00 web-server-01 sshd[1800]: Failed password for root from 192.0.2.200 port 45001 ssh2
+2026-12-01T14:10:00.000000+00:00 web-server-01 sshd[1801]: Failed password for root from 192.0.2.200 port 45002 ssh2
+2026-12-01T14:20:00.000000+00:00 web-server-01 sshd[1802]: Failed password for root from 192.0.2.200 port 45003 ssh2
+2026-12-01T14:30:00.000000+00:00 web-server-01 sshd[1803]: Failed password for root from 192.0.2.200 port 45004 ssh2
+2026-12-01T14:40:00.000000+00:00 web-server-01 sshd[1804]: Failed password for root from 192.0.2.200 port 45005 ssh2
+2026-12-01T14:50:00.000000+00:00 web-server-01 sshd[1805]: Failed password for root from 192.0.2.200 port 45006 ssh2
+2026-12-01T15:00:00.000000+00:00 web-server-01 sshd[1900]: Accepted publickey for root from 198.51.100.10 port 50200 ssh2: ED25519 SHA256:r00tK3yF1ng3rpr1ntexample
+2026-12-01T15:00:00.050000+00:00 web-server-01 sshd[1900]: pam_unix(sshd:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-01T15:30:00.000000+00:00 web-server-01 su[1950]: (to root) alice on pts/0
+2026-12-01T15:30:00.010000+00:00 web-server-01 su[1950]: pam_unix(su:session): session opened for user root(uid=0) by alice(uid=1001)
+2026-12-01T15:35:00.000000+00:00 web-server-01 su[1960]: pam_unix(su:auth): authentication failure; logname=bob uid=1002 euid=0 tty=/dev/pts/2 ruser=bob rhost=  user=root
+2026-12-01T15:35:02.000000+00:00 web-server-01 su[1960]: FAILED SU (to root) bob on pts/2
+2026-12-01T15:40:00.000000+00:00 web-server-01 gdm-password][1970]: pam_unix(gdm-password:auth): authentication failure; logname= uid=0 euid=0 tty=/dev/tty1 ruser= rhost=  user=alice
+2026-12-01T16:00:00.000000+00:00 web-server-01 useradd[2001]: new user: name=backup, UID=1004, GID=1004, home=/home/backup, shell=/bin/bash, from=/dev/pts/0
+2026-12-01T16:01:00.000000+00:00 web-server-01 passwd[2010]: pam_unix(passwd:chauthtok): password changed for backup
+2026-12-01T16:05:00.000000+00:00 web-server-01 sshd[1100]: Disconnected from user alice 198.51.100.10 port 50122
+2026-12-01T16:05:00.010000+00:00 web-server-01 sshd[1100]: pam_unix(sshd:session): session closed for user alice
+2026-12-01T16:30:00.000000+00:00 web-server-01 sshd[2100]: Accepted publickey for alice from 2001:db8::25 port 50500 ssh2: ED25519 SHA256:k3yF1ng3rpr1ntAAAAexample
+this is not a valid log line
+2026-12-01T25:99:00+00:00 web-server-01 sshd[2200]: Failed password for root from 203.0.113.1 port 1 ssh2
+2026-12-01T16:40:00.000000+00:00 web-server-01
+
