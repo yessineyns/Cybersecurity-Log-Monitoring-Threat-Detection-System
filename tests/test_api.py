@@ -241,3 +241,16 @@ def test_corrupt_database_returns_503(tmp_path):
     response = client.get("/api/stats")
     assert response.status_code == 503
     assert "detail" in response.json()
+
+
+@pytest.mark.parametrize("path", ["/css/style.css", "/js/app.js", "/js/api.js", "/js/charts.js",
+                                  "/vendor/chart.umd.min.js"])
+def test_frontend_assets_are_served(client, path):
+    assert client.get(path).status_code == 200
+
+
+def test_frontend_never_uses_innerhtml():
+    # log content is attacker-controlled: the dashboard must insert it as text
+    from logmonitor.api import FRONTEND_DIR
+    for script in (FRONTEND_DIR / "js").glob("*.js"):
+        assert "innerHTML" not in script.read_text().replace("never with innerHTML", ""), script.name
