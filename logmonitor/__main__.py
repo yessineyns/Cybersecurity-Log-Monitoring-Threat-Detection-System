@@ -2,6 +2,7 @@
 
     python -m logmonitor ingest samples/auth_sample.log   # import a log file
     python -m logmonitor ingest --reset samples/auth_sample.log
+    python -m logmonitor serve                            # dashboard + API
 """
 
 import argparse
@@ -24,6 +25,10 @@ def main(argv=None):
     ingest.add_argument("--reset", action="store_true", help="delete existing data first")
     ingest.add_argument("--year", type=int, help="year for classic syslog timestamps (no year in the log)")
 
+    serve = commands.add_parser("serve", help="start the API and dashboard")
+    serve.add_argument("--host", help="interface to bind (default from config: 127.0.0.1)")
+    serve.add_argument("--port", type=int, help="port (default from config: 8000)")
+
     args = parser.parse_args(argv)
 
     try:
@@ -35,6 +40,8 @@ def main(argv=None):
     try:
         if args.command == "ingest":
             return command_ingest(args, config)
+        if args.command == "serve":
+            return command_serve(args, config)
     except sqlite3.Error as error:
         print(f"Database error: {error}", file=sys.stderr)
         return 1
@@ -59,6 +66,21 @@ def command_ingest(args, config):
           f"{summary['malformed']} malformed")
     print(f"Events: {summary['new_events']} new, {summary['duplicate_events']} already stored")
     print(f"Alerts: {summary['alerts_created']} created, {summary['alerts_updated']} updated")
+    return 0
+
+
+def command_serve(args, config):
+    import uvicorn  # imported here so other commands work without it
+
+    from .api import create_app
+
+    host = args.host or config["server"]["host"]
+    port = args.port or config["server"]["port"]
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        print(f"WARNING: binding to {host} makes the dashboard reachable from the network. "
+              "There is no authentication.", file=sys.stderr)
+    print(f"Dashboard: http://{host}:{port}/   API docs: http://{host}:{port}/docs")
+    uvicorn.run(create_app(config), host=host, port=port, log_level="info")
     return 0
 
 
