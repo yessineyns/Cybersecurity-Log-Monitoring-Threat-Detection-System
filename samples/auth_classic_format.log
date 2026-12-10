@@ -1,0 +1,9 @@
+Dec  1 08:02:10 legacy-host sshd[3100]: Accepted password for carol from 198.51.100.30 port 52001 ssh2
+Dec  1 08:30:00 legacy-host sshd[3200]: Failed password for root from 203.0.113.7 port 53001 ssh2
+Dec  1 08:30:05 legacy-host sshd[3200]: Failed password for root from 203.0.113.7 port 53001 ssh2
+Dec  1 08:30:10 legacy-host sshd[3200]: Failed password for root from 203.0.113.7 port 53001 ssh2
+Dec  1 08:30:15 legacy-host sshd[3201]: Failed password for root from 203.0.113.7 port 53002 ssh2
+Dec  1 08:30:20 legacy-host sshd[3201]: Failed password for root from 203.0.113.7 port 53002 ssh2
+Dec  1 08:31:00 legacy-host sshd[3300]: Invalid user postgres from 203.0.113.8 port 54001
+Dec  1 08:31:02 legacy-host sshd[3300]: Failed password for invalid user postgres from 203.0.113.8 port 54001 ssh2
+Dec 13 09:00:00 legacy-host sudo:    carol : TTY=pts/1 ; PWD=/home/carol ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx

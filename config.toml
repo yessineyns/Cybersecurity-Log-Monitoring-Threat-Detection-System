@@ -1,0 +1,55 @@
+# Configuration for the log monitor.
+# Every value has a built-in default (see logmonitor/config.py), so you only
+# need to change what you want to override.
+
+[database]
+# Relative paths are resolved from the project folder.
+path = "data/logmonitor.db"
+
+[log_source]
+# "file" reads a log file (default /var/log/auth.log).
+# "journal" reads the systemd journal (auth + authpriv facilities).
+type = "file"
+path = "/var/log/auth.log"
+poll_interval_seconds = 5
+# Journal mode only: how many hours of history to read on the first run.
+journal_initial_hours = 24
+
+[server]
+# Keep 127.0.0.1 so the dashboard is only reachable from this machine.
+host = "127.0.0.1"
+port = 8000
+
+# --- Detection rules --------------------------------------------------------
+# Severities: "Low", "Medium", "High", "Critical"
+
+[detection.brute_force]
+# N failed SSH passwords from one IP within the window.
+enabled = true
+threshold = 5
+window_seconds = 300
+severity = "High"
+
+[detection.invalid_user]
+# Login attempts using usernames that do not exist on the system.
+# Escalates when one IP tries many different usernames (user enumeration).
+enabled = true
+window_seconds = 600
+severity = "Low"
+enumeration_threshold = 3
+enumeration_severity = "Medium"
+
+[detection.success_after_failures]
+# A successful SSH login from an IP that just failed several times:
+# the attacker may have guessed the password.
+enabled = true
+min_failures = 3
+window_seconds = 900
+severity = "Critical"
+
+[detection.root_login]
+# Any successful SSH login as root. Root logins within the window from the
+# same IP are grouped into one alert.
+enabled = true
+window_seconds = 3600
+severity = "Medium"

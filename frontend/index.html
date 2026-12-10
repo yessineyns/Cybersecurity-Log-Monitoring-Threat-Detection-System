@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auth log monitor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script src="js/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>Auth log monitor</h1>
+      <p id="data-range" class="muted">Loading…</p>
+    </div>
+    <div class="topbar-actions">
+      <label class="toggle">
+        <input type="checkbox" id="auto-refresh" checked>
+        Refresh every 30 s
+      </label>
+      <button type="button" id="refresh-button" class="button">Refresh now</button>
+    </div>
+  </header>
+
+  <div id="error-banner" class="banner" role="alert" hidden></div>
+
+  <main>
+    <section aria-label="Overview" class="kpis">
+      <div class="kpi"><span class="kpi-value" id="kpi-events">–</span><span class="kpi-label">Events</span></div>
+      <div class="kpi"><span class="kpi-value" id="kpi-success">–</span><span class="kpi-label">Successful logins</span></div>
+      <div class="kpi"><span class="kpi-value" id="kpi-failed">–</span><span class="kpi-label">Failed logins</span></div>
+      <div class="kpi"><span class="kpi-value" id="kpi-threats">–</span><span class="kpi-label">Attacking IPs</span></div>
+      <div class="kpi"><span class="kpi-value" id="kpi-alerts">–</span><span class="kpi-label">Alerts</span></div>
+    </section>
+
+    <div class="layout-top">
+      <section class="panel alerts-panel" aria-labelledby="alerts-heading">
+        <div class="panel-head">
+          <h2 id="alerts-heading">Security alerts</h2>
+          <label class="inline-field">
+            Severity
+            <select id="alert-severity">
+              <option value="">All</option>
+              <option>Critical</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </label>
+        </div>
+        <ol id="alert-list" class="alert-list"></ol>
+        <div class="pager" id="alert-pager"></div>
+      </section>
+
+      <aside class="side-charts">
+        <section class="panel" aria-labelledby="severity-heading">
+          <h2 id="severity-heading">Alerts by severity</h2>
+          <div class="chart-box chart-small"><canvas id="severity-chart" aria-label="Number of alerts per severity level" role="img"></canvas></div>
+        </section>
+        <section class="panel" aria-labelledby="ips-heading">
+          <h2 id="ips-heading">Most suspicious IPs</h2>
+          <p class="chart-note">Failed attempts per source address. Select a bar to see its events.</p>
+          <div class="chart-box chart-ips"><canvas id="ips-chart" aria-label="Failed passwords and invalid usernames per source IP" role="img"></canvas></div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="layout-charts">
+      <section class="panel" aria-labelledby="failed-heading">
+        <h2 id="failed-heading">Failed logins over time</h2>
+        <div class="chart-box"><canvas id="failed-chart" aria-label="Failed SSH logins per time period" role="img"></canvas></div>
+      </section>
+      <section class="panel" aria-labelledby="ratio-heading">
+        <h2 id="ratio-heading">Successful and failed logins</h2>
+        <div class="chart-box"><canvas id="ratio-chart" aria-label="Successful and failed SSH logins per time period" role="img"></canvas></div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="events-heading">
+      <div class="panel-head">
+        <h2 id="events-heading">Authentication events</h2>
+        <span id="event-count" class="muted"></span>
+      </div>
+
+      <form id="event-filters" class="filters" autocomplete="off">
+        <label class="field field-wide">
+          Username or IP
+          <input type="search" name="search" placeholder="e.g. root or 203.0.113" maxlength="100">
+        </label>
+        <label class="field">
+          Event type
+          <select name="event_type"><option value="">All types</option></select>
+        </label>
+        <label class="field">
+          Result
+          <select name="result">
+            <option value="">Any result</option>
+            <option value="success">Success</option>
+            <option value="failure">Failure</option>
+            <option value="info">Info</option>
+          </select>
+        </label>
+        <label class="field">
+          From (UTC)
+          <input type="date" name="start">
+        </label>
+        <label class="field">
+          To (UTC)
+          <input type="date" name="end">
+        </label>
+        <label class="field">
+          Exact IP
+          <input type="text" name="ip" placeholder="any" maxlength="45">
+        </label>
+        <button type="reset" class="button button-quiet">Clear filters</button>
+      </form>
+
+      <div class="table-wrap">
+        <table class="events-table">
+          <thead>
+            <tr>
+              <th scope="col">Time (UTC)</th>
+              <th scope="col">Event</th>
+              <th scope="col">Result</th>
+              <th scope="col">User</th>
+              <th scope="col">Source IP</th>
+              <th scope="col">Details</th>
+            </tr>
+          </thead>
+          <tbody id="event-rows"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="event-pager"></div>
+    </section>
+  </main>
+
+  <dialog id="alert-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-close-row">
+      <button class="button button-quiet" aria-label="Close alert details">Close</button>
+    </form>
+    <div id="dialog-body"></div>
+  </dialog>
+
+  <footer class="footer muted">
+    Data from <code>/api</code>. All times are UTC.
+  </footer>
+</body>
+</html>
