@@ -19,8 +19,6 @@ Alert format:
 from collections import Counter
 from datetime import timedelta
 
-SEVERITY_RANK = {"Low": 1, "Medium": 2, "High": 3, "Critical": 4}
-
 # Event types that count as a failed SSH password guess. "Invalid user" and
 # "maximum authentication attempts exceeded" lines are deliberately excluded:
 # they accompany failed-password lines and would double-count attempts.
